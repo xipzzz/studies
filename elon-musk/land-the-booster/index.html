@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Land the booster</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A one-button game: bring a rocket booster down softly. Part of an independent design study.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js title'</script>
+<script src="../../way-back.js" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="bar"><p class="name">Elon Musk, a design study</p><ol id="rounds" aria-label="Rounds"><li>1</li><li>2</li><li>3</li></ol><button data-motion="switch" type="button" aria-pressed="false">Pause motion</button></header>
+<main id="main">
+  <div id="gauge" aria-hidden="true"><div class="zone"></div><i></i><span class="hint">Fire here</span></div>
+  <dl id="read"><div><dt>Height</dt><dd><b id="hy">170</b> m</dd></div><div id="vbox"><dt>Speed</dt><dd><b id="hv">0</b> m/s</dd></div><div><dt>Fuel</dt><dd class="fuel"><i id="hf"></i></dd></div></dl>
+  <section id="card"><h1 id="say">Land the booster</h1><p id="more">One button. Hold it to fire the engine, let go to fall. Touch the pad slower than 5 metres a second. The space bar works too.</p><button class="go" id="start" type="button">Start round 1</button></section>
+  <button id="fire" type="button">Hold to fire</button>
+  <p id="live" aria-live="polite"></p>
+</main>
+<footer id="foot"><p>In December 2015 a Falcon 9 booster came back and landed upright for the first time. This booster is an original shape, not a copy, and the flight numbers are made for the game.</p><p>Xip Design Studio. Independent design study, not affiliated with SpaceX or Elon Musk.</p></footer>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/s-space.js"></script>
+<script src="../shared/s-orbit.js"></script>
+<script src="../shared/s-mind.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="../shared/s-earth.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

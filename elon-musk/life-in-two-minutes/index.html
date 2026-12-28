@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elon Musk, a life in two minutes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent design study that plays like a short film, rendered live in 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../way-back.js" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="bar top" aria-hidden="true"></div><div class="bar low" aria-hidden="true"></div>
+<main>
+  <section id="open"><h1>A life in two minutes</h1><p>Elon Musk, 1971 to 2026, in fifteen chapters. Rendered live, so you can stop and look around.</p><div class="acts"><button id="start" class="go" type="button">Play the film</button><button id="read" class="plain" type="button">Read it instead</button></div></section>
+  <section id="film" aria-label="Film" hidden><p id="year" aria-hidden="true"></p><div id="sub" aria-live="polite"><h2 id="ttl"></h2><p id="txt"></p></div></section>
+  <section id="credits" hidden><h2>Made by Xip Design Studio</h2><p class="q">“When something is important enough, you do it even if the odds are not in your favor.” <a href="https://en.wikiquote.org/wiki/Elon_Musk#2012">60 Minutes, 18 March 2012</a></p><p>An independent design study, not affiliated with or endorsed by Elon Musk or any company named here. Company and product names belong to their owners. The car is made from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed here. All other 3D objects are original shapes modelled in code.</p><p>Sources: <span id="sources"></span></p><div class="acts"><button id="again" class="go" type="button">Watch again</button></div></section>
+</main>
+<div id="deck" hidden><button id="play" type="button">Pause</button><div id="rail"><input id="head" type="range" min="0" max="15000" value="0" aria-label="Move through the years"><div id="marks" aria-hidden="true"></div></div></div>
+<dialog id="book"><button id="shut" type="button">Close</button><h2>The whole story</h2><ol id="life"></ol></dialog>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/s-space.js"></script>
+<script src="../shared/s-orbit.js"></script>
+<script src="../shared/s-mind.js"></script>
+<script src="../shared/car-pack.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="../shared/s-earth.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../shared/core-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

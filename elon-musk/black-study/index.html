@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elon Musk, black study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent design study: one founder, six companies, thirteen animated 3D scenes on black.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../way-back.js" data-place="under" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<a class="skip" href="#timeline">Skip to the timeline</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="bar">
+  <a class="name" href="#top">E<i></i>M</a>
+  <nav aria-label="Sections"><a href="#timeline">Trajectory</a><a href="#tesla">Tesla</a><a href="#spacex">SpaceX</a><a href="#x">X</a><a href="#neuralink">Neuralink</a><a href="#boring">Boring</a><a href="#xai">xAI</a><a href="#words">Words</a></nav>
+  <button data-motion="switch" type="button" aria-pressed="false">Pause motion</button>
+</header>
+<main>
+<section id="top">
+  <p class="tag" data-in>Independent design study</p>
+  <h1 aria-label="Elon Musk"><span class="l1" aria-hidden="true">ELON<i></i></span><span class="l2" aria-hidden="true">MUSK</span></h1>
+  <div class="row">
+    <p class="lead" data-in>Entrepreneur. Engineer.<br>One life, six companies, told in moving machines.</p>
+    <div class="acts"><button class="go" data-motion="play" type="button">Play motion</button><a class="go" href="#timeline">Explore the trajectory</a></div>
+  </div>
+  <p class="side" aria-hidden="true">Pretoria <b></b> Beyond</p>
+  <p id="load" role="status"><span>Setting up the 3D</span><b></b></p>
+</section>
+
+<section id="timeline">
+  <div class="stick">
+    <p class="tag">The trajectory</p>
+    <h2>It starts with<br><em>a question.</em></h2>
+    <p id="year" aria-hidden="true">1971</p>
+    <div id="line" aria-hidden="true"><b></b></div>
+  </div>
+  <ol id="life"></ol>
+</section>
+
+<section id="show" aria-label="Six companies">
+  <div class="pin">
+    <div id="panels"></div>
+    <p id="hint" aria-hidden="true">Drag to turn</p>
+    <div id="deck">
+      <div class="fig"><b id="step" aria-live="off">On the pad</b><span id="kind">Small launch rocket</span></div>
+      
+      <div class="scrub"><input id="head" type="range" min="0" max="1000" value="0" aria-label="Move through the animation"><div id="ticks" aria-hidden="true"></div></div>
+      <button id="again" type="button">Replay</button>
+    </div>
+  </div>
+  <div id="track"></div>
+</section>
+
+<section id="words">
+  <p class="tag">In his words</p>
+  <h2>The thinking<br><em>behind the doing.</em></h2>
+  <div id="quotes"></div>
+</section>
+</main>
+<footer id="end">
+  <p class="big" aria-hidden="true">ELON <em>MUSK</em><i></i></p>
+  <div class="cols">
+    <div><h3>Made by</h3><p>Xip Design Studio. The sports car and the two sedans are made from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed here. All other 3D objects are original shapes modelled in code for this page. They stand for a kind of machine, do not copy a real product and are not shown to one scale.</p></div>
+    <div><h3>Independence</h3><p>This page is not affiliated with or endorsed by Elon Musk or any company named here. Company and product names belong to their owners.</p></div>
+    <div><h3>Sources</h3><ul id="sources"></ul></div>
+  </div>
+  <a class="go" href="#top">Back to top</a>
+</footer>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/s-space.js"></script>
+<script src="../shared/s-orbit.js"></script>
+<script src="../shared/s-mind.js"></script>
+<script src="../shared/car-pack.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="../shared/s-earth.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../shared/core-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

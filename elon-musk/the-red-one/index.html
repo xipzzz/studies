@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elon Musk design study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent design study of one founder and six companies, each drawn as a single 3D object.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../way-back.js" data-place="mid" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<a class="skip" href="#timeline">Skip the 3D stage</a>
+
+<header id="bar">
+  <a class="name" href="#top">Elon Musk</a>
+  <nav aria-label="Sections">
+    <a href="#tesla">Tesla</a><a href="#spacex">SpaceX</a><a href="#x">X</a><a href="#neuralink">Neuralink</a><a href="#boring">Boring</a><a href="#xai">xAI</a><a href="#timeline" class="gap">Timeline</a><a href="#words">Words</a>
+  </nav>
+  <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+</header>
+
+<main>
+<div id="show">
+<div class="pin">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <section class="panel hero" id="p-top" data-ground="#cf1126">
+    <h1><span>Elon</span> <span>Musk</span></h1>
+    <div class="intro">
+      <p>One founder, six companies, six objects. An independent design study.</p>
+      <div class="acts"><button class="go" id="play" type="button">Play motion</button><a class="go" href="#tesla">See the companies</a></div>
+    </div>
+    <p id="wait" role="status">Setting up the stage</p>
+  </section>
+
+  <section class="panel co" id="p-tesla" data-ground="#cf1126">
+    <div class="text">
+      <h2>Tesla</h2>
+      <p>Electric vehicles, energy storage, AI and robotics.</p>
+      <ol class="picks">
+        <li><button type="button" data-show="sport" data-name="Sports car" aria-pressed="true"><b>2008</b><span>Roadster<small>Tesla’s first car, an electric sports car</small></span></button></li>
+        <li><button type="button" data-show="liftback" data-name="Large sedan" aria-pressed="false"><b>2012</b><span>Model S</span></button></li>
+        <li><button type="button" data-show="sedan" data-name="Compact sedan" aria-pressed="false"><b>2017</b><span>Model 3</span></button></li>
+        <li><button type="button" data-show="pickup" data-name="Pickup" aria-pressed="false"><b>2023</b><span>Cybertruck<small>First customer deliveries</small></span></button><a href="https://ir.tesla.com/_flysystem/s3/sec/000162828024002390/tsla-20231231-gen.pdf#page=5" aria-label="Source for the first Cybertruck deliveries">Source</a></li>
+        <li><button type="button" data-show="hand" data-name="Robot hand" aria-pressed="false"><b>Today</b><span>AI and robotics</span></button></li>
+      </ol>
+    </div>
+    <div class="turn"></div>
+  </section>
+
+  <section class="panel co flip" id="p-spacex" data-ground="#0f0b0d">
+    <div class="text">
+      <h2>SpaceX</h2>
+      <p>Rockets, spacecraft and the Starlink satellite internet network, with the goal of making life multi-planetary.</p>
+      <ol class="picks">
+        <li><button type="button" data-show="launcher" data-name="Small launcher" aria-pressed="true"><b>2008</b><span>Falcon 1 reaches orbit</span></button></li>
+        <li><button type="button" data-show="booster" data-name="Landed booster" aria-pressed="false"><b>2015</b><span>First Falcon 9 booster landing</span></button></li>
+        <li><button type="button" data-show="satellite" data-name="Internet satellite" aria-pressed="false"><b>2019</b><span>Starlink launches begin</span></button></li>
+        <li><button type="button" data-show="capsule" data-name="Crew capsule" aria-pressed="false"><b>2020</b><span>Crew Dragon flies astronauts to the ISS</span></button></li>
+      </ol>
+    </div>
+    <div class="turn"></div>
+  </section>
+
+  <section class="panel co" id="p-x" data-ground="#cf1126">
+    <div class="text">
+      <h2>X</h2>
+      <p>The social platform formerly known as Twitter: a global public conversation and news network.</p>
+      <ol class="facts">
+        <li><b>Oct 2022</b><span>Twitter purchase completed</span></li>
+        <li><b>2023</b><span>Rebrand to X</span></li>
+      </ol>
+    </div>
+    <div class="turn" data-name="A globe of messages"></div>
+  </section>
+
+  <section class="panel co flip" id="p-neuralink" data-ground="#5a0816">
+    <div class="text">
+      <h2>Neuralink</h2>
+      <p>Brain-computer interfaces to help people with paralysis control devices with their thoughts.</p>
+      <ol class="facts">
+        <li><b>2016</b><span>Founded</span></li>
+        <li><b>Jan 2024</b><span>First human implant</span></li>
+      </ol>
+    </div>
+    <div class="turn" data-name="An implant and its threads"></div>
+  </section>
+
+  <section class="panel co" id="p-boring" data-ground="#150d0f">
+    <div class="text">
+      <h2>The Boring Company</h2>
+      <p>Tunnelling and underground transport.</p>
+      <ol class="facts">
+        <li><b>2017</b><span>Founded</span></li>
+        <li><b>2021</b><span>Las Vegas Convention Center Loop opens</span></li>
+      </ol>
+    </div>
+    <div class="turn" data-name="A tunnelling machine"></div>
+  </section>
+
+  <section class="panel co flip" id="p-xai" data-ground="#cf1126">
+    <div class="text">
+      <h2>xAI</h2>
+      <p>The AI company building the Grok models.</p>
+      <ol class="facts">
+        <li><b>2023</b><span>Founded</span></li>
+        <li><b>Nov 2023</b><span>Grok chatbot released</span></li>
+        <li><b>Feb 2026</b><span>Acquired by SpaceX</span></li>
+      </ol>
+    </div>
+    <div class="turn" data-name="729 points passing a signal"></div>
+  </section>
+
+</div>
+<div class="track"><div id="top"></div><div id="tesla"></div><div id="spacex"></div><div id="x"></div><div id="neuralink"></div><div id="boring"></div><div id="xai"></div></div>
+
+<section id="timeline" data-ground="#f3f0ec" data-tone="ink">
+  <div class="side">
+    <h2>Fifty-five years, fourteen turns</h2>
+    <p id="year" aria-hidden="true">1971</p>
+    <div id="scale"><div class="ends"><span>1971</span><span>2026</span></div></div>
+  </div>
+  <ol id="life"></ol>
+</section>
+</div>
+
+<section id="words" data-ground="#120e10">
+  <h2>In his words</h2>
+  <figure class="lead"><blockquote>“When something is important enough, you do it even if the odds are not in your favor.”</blockquote><figcaption>60 Minutes, 18 March 2012 <a href="https://en.wikiquote.org/wiki/Elon_Musk#2012">Source</a></figcaption></figure>
+  <div class="more">
+    <figure><blockquote>“I’d rather be optimistic and wrong than pessimistic and right.”</blockquote><figcaption>Quoted in The Atlantic, 13 July 2012 <a href="https://en.wikiquote.org/wiki/Elon_Musk#2012">Source</a></figcaption></figure>
+    <figure><blockquote>“...the three I came up with were the internet, the transition to sustainable energy, and making life multi-planetary.”</blockquote><figcaption>BBC News, 10 May 2011 <a href="https://en.wikiquote.org/wiki/Elon_Musk#2011">Source</a></figcaption></figure>
+    <figure><blockquote>“If nothing else, we are committed to failing in a new way.”</blockquote><figcaption>2007 interview about SpaceX <a href="https://en.wikiquote.org/wiki/Elon_Musk#2007">Source</a></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer id="end" data-ground="#cf1126">
+  <p class="sign">Design study by<br>Xip Design Studio</p>
+  <div class="foot">
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.biography.com/business-leaders/elon-musk">Biography.com</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Elon_Musk">Wikipedia</a></li>
+        <li><a href="https://en.wikiquote.org/wiki/Elon_Musk">Wikiquote</a></li>
+        <li><a href="https://www.tesla.com">Tesla</a></li>
+        <li><a href="https://www.spacex.com">SpaceX</a></li>
+        <li><a href="https://neuralink.com">Neuralink</a></li>
+        <li><a href="https://www.boringcompany.com">The Boring Company</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About the objects</h2>
+      <p>The sports car and the two sedans are made from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed here. All other 3D objects are original shapes, modelled in code for this page. They stand for a kind of machine and do not copy a real product. They are not shown to one scale.</p>
+    </div>
+    <div>
+      <h2>Independence</h2>
+      <p>This page is not affiliated with or endorsed by Elon Musk or any company named here. Company and product names belong to their owners.</p>
+      <a class="go" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/three.min.js"></script>
+<script src="models.js"></script>
+<script src="../shared/car-pack.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

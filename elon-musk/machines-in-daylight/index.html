@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elon Musk, machines in daylight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent design study on white: nine 3D machines that turn and open as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../way-back.js" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<a class="skip" href="#end">Skip to the end</a>
+<header id="bar"><a class="name" href="#top">Elon Musk</a><nav aria-label="Machines" id="nav"></nav><button data-motion="switch" type="button" aria-pressed="false">Pause motion</button></header>
+<div id="behind" aria-hidden="true"><span></span><span></span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main id="main">
+  <section class="leg" id="top" data-scene="hand" data-word="Musk" data-from="0.2" data-to="0.8" data-turn="0,3" data-tone="#ececea"><div class="view"><h1>Machines in daylight</h1><p>Elon Musk, one founder and six companies. No darkness, no smoke, just the objects. Scroll to turn them.</p><div class="acts"><button class="go" data-motion="play" type="button">Play motion</button></div></div></section>
+</main>
+<footer id="end"><h2>Designed by Xip Design Studio</h2><div class="cols"><p>An independent design study, not affiliated with or endorsed by Elon Musk or any company named here. Company and product names belong to their owners.</p><p>The car is made from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed here. All other 3D objects are original shapes modelled in code. They stand for a kind of machine and are not shown to one scale.</p><p>Sources: <span id="sources"></span></p></div><a class="go" href="#top">Back to the first machine</a></footer>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/s-space.js"></script>
+<script src="../shared/s-orbit.js"></script>
+<script src="../shared/s-mind.js"></script>
+<script src="../shared/car-pack.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="../shared/s-earth.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../shared/core-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

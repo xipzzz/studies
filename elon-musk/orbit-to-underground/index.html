@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elon Musk, orbit to underground</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent design study told by height: from 550 km up to below the street, and back.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,200..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../way-back.js" data-place="low up" data-to="../" data-label="all ten websites"></script>
+</head>
+<body>
+<a class="skip" href="#end">Skip to the end</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="bar"><a class="name" href="#top">Elon Musk, by height</a><button data-motion="switch" type="button" aria-pressed="false">Pause motion</button></header>
+<nav id="gauge" aria-label="Stops"><i id="mark" aria-hidden="true"></i></nav>
+<div id="high" aria-hidden="true"><b id="num">550</b><span id="unit">km</span></div>
+<main>
+<section id="top" class="leg" data-scene="hero" data-from="550000" data-to="550000" data-name="Orbit">
+  <div class="view"><h1>From orbit to underground.</h1><p class="lead">One founder, six companies, sorted by height. Scroll down to descend.</p><div class="acts"><button class="go" data-motion="play" type="button">Play motion</button></div></div>
+</section>
+<section id="satellite" class="leg" data-scene="satellite" data-from="550000" data-to="550000" data-name="Satellites">
+  <div class="view"><h2>Internet from the sky</h2><p>SpaceX began launching Starlink satellites in 2019. Each one folds flat for the ride up, then opens its panels.</p></div>
+</section>
+<section id="capsule" class="leg" data-scene="capsule" data-from="550000" data-to="400000" data-name="Space station">
+  <div class="view"><h2>People aboard</h2><p>In 2020, Crew Dragon flew astronauts to the space station for the first time.</p></div>
+</section>
+<section id="globe" class="leg" data-scene="globe" data-word="Everywhere" data-from="400000" data-to="70000" data-name="Everywhere">
+  <div class="view"><h2>One post, the whole world</h2><p>He completed the purchase of Twitter in October 2022. It was renamed X in 2023.</p></div>
+</section>
+<section id="landing" class="leg" data-scene="landing" data-from="70000" data-to="0" data-name="Landing">
+  <div class="view"><h2>Coming back</h2><p>In 2015, a Falcon 9 booster landed upright for the first time.</p><p class="quote">“If nothing else, we are committed to failing in a new way.” <a href="https://en.wikiquote.org/wiki/Elon_Musk#2007">2007 interview about SpaceX</a></p></div>
+</section>
+<section id="road" class="leg" data-scene="sport" data-from="0" data-to="0" data-name="Road">
+  <div class="view"><h2>On the road</h2><p>He joined Tesla in 2004. The Roadster, its first car, arrived in 2008.</p></div>
+</section>
+<section id="implant" class="leg" data-scene="implant" data-word="Inside" data-from="0" data-to="0" data-name="Inside the head">
+  <div class="view"><h2>Under the skin</h2><p>Neuralink was co-founded in 2016. Its first human implant was in January 2024.</p></div>
+</section>
+<section id="tunnel" class="leg" data-scene="borer" data-from="0" data-to="-20" data-name="Tunnel">
+  <div class="view"><h2>Below the traffic</h2><p>The Boring Company was founded in 2017. Its Las Vegas Convention Center Loop opened in 2021.</p></div>
+</section>
+<section id="field" class="leg" data-scene="lattice" data-word="Nowhere" data-from="-20" data-to="0" data-name="Software">
+  <div class="view"><h2>No height at all</h2><p>Software has no address. xAI was founded in 2023, released Grok that November, and was acquired by SpaceX in February 2026.</p></div>
+</section>
+<section id="up" class="leg last" data-scene="launch" data-from="0" data-to="550000" data-name="Launch">
+  <div class="view"><h2>And back up</h2><p class="quote">“When something is important enough, you do it even if the odds are not in your favor.” <a href="https://en.wikiquote.org/wiki/Elon_Musk#2012">60 Minutes, 18 March 2012</a></p></div>
+</section>
+</main>
+<footer id="end">
+  <p class="sign">A design study by Xip Design Studio</p>
+  <div class="cols"><p>This page is not affiliated with or endorsed by Elon Musk or any company named here. Company and product names belong to their owners.</p><p>The car is made from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed here. All other 3D objects are original shapes modelled in code. Heights are rounded, and the tunnel depth is only an illustration.</p><p class="src">Sources: <span id="sources"></span></p></div>
+  <a class="go" href="#top">Go again from orbit</a>
+</footer>
+
+<script src="../shared/three.min.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/s-space.js"></script>
+<script src="../shared/s-orbit.js"></script>
+<script src="../shared/s-mind.js"></script>
+<script src="../shared/car-pack.js"></script>
+<script src="../shared/cars.js"></script>
+<script src="../shared/s-earth.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../shared/core-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
