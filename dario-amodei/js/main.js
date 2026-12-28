@@ -8,8 +8,8 @@ function sessionGet(k) { try { return sessionStorage.getItem(k); } catch { retur
 
 /* the stitched progress bar is also the menu */
 const nav = $('#nav'); nav.innerHTML = secs.map(s => `<a href="#${s.id}"><span>${s.dataset.n}</span></a>`).join(''); const links = $$('a', nav);
-let tops = [], vh = innerHeight, vw = innerWidth;
-const measure = () => { vh = innerHeight; vw = innerWidth; tops = secs.map(s => s.getBoundingClientRect().top + scrollY); tops.push($('#credits').getBoundingClientRect().top + scrollY); };
+let tops = [], vh = innerHeight, vw = innerWidth, free = 1; // free: how much of the picture shows above the first title
+const measure = () => { vh = innerHeight; vw = innerWidth; tops = secs.map(s => s.getBoundingClientRect().top + scrollY); tops.push($('#credits').getBoundingClientRect().top + scrollY); if (canvas.isConnected) free = ($('#thread .words').getBoundingClientRect().top + scrollY) / (canvas.clientHeight || vh); };
 const uAt = y => { let i = 0; while (i < secs.length - 1 && y >= tops[i + 1]) i++; return Math.max(0, Math.min(secs.length, i + (y - tops[i]) / (tops[i + 1] - tops[i] - (i === secs.length - 1 ? vh : 0)))); };
 let cur = -1; const mark = u => { const c = Math.min(secs.length - 1, Math.floor(u + .06)); if (c !== cur) { cur = c; links.forEach((a, i) => { a.classList.toggle('done', i <= c); a.toggleAttribute('aria-current', i === c); }); } };
 
@@ -68,7 +68,7 @@ async function boot() {
     const cover = Math.max(0, Math.min(1, 1 - end / vh)); canvas.style.opacity = root.classList.contains('live') ? 1 - cover * .96 : 0;
     if (end < -vh * .05 || document.hidden) return;
     sewT += dt; const sew = Math.min(1, Math.max(0, (sewT - .35) / 3.4)), fly = Math.min(1, Math.max(0, (sewT - 3.75) / 1.9));
-    world.frame({ u, time: T + 5, dt, px: coarse ? mix(Math.sin(T * .4) * .35, px) : px, py: coarse ? mix(Math.cos(T * .33) * .25, py) : py, sew: sew < .5 ? 2 * sew * sew : 1 - 2 * (1 - sew) ** 2, fly: fly * fly * (3 - 2 * fly), hold });
+    world.frame({ u, time: T + 5, dt, px: coarse ? mix(Math.sin(T * .4) * .35, px) : px, py: coarse ? mix(Math.cos(T * .33) * .25, py) : py, sew: sew < .5 ? 2 * sew * sew : 1 - 2 * (1 - sew) ** 2, fly: fly * fly * (3 - 2 * fly), hold, free });
     for (const l of L) { const on = Math.floor(u) === l.i && l.on(u - l.i) && !(l.small && vw < 700); if (on) { world.project(l.p, l.i, out); l.e.style.transform = `translate3d(${out.x.toFixed(1)}px,${out.y.toFixed(1)}px,0) translate(-50%,-100%)`; } const vis = on && out.z < 1 && out.x > 20 && out.x < vw - 20; if (vis !== l.o) { l.o = vis; l.e.classList.toggle('on', vis); } }
     /* keep it smooth: drop the pixel count before dropping frames */
     if (T > 2 && raw < 200) { avg += (raw - avg) * .04; if (avg > 24) slow++; else slow = 0; if (slow > 50 && scale > .7) { scale = Math.max(.7, scale * .82); world.resize(vw, vh, fit()); slow = 0; avg = 17; } else if (slow > 50 && world.post.dof) { world.post.dof = false; world.resize(vw, vh, fit()); slow = 0; avg = 17; } }

@@ -65,7 +65,7 @@ export class World {
     let k = 1; if (P) k = lerp(1, o.pk, clamp((1.6 - c.aspect) / 1.1)); else if (c.aspect < 1.6) k = 1 + (1.6 - c.aspect) * .55;
     c.position.copy(o.p).sub(o.t).multiplyScalar(k); const dist = c.position.length(); c.position.add(o.t);
     c.position.x += this.pt.x * dist * .035; c.position.y += this.pt.y * dist * .03; c.fov = o.fov; const roll = P ? o.roll : 0; c.up.set(Math.sin(roll), Math.cos(roll), 0); c.lookAt(o.t);
-    const sx = P ? 0 : o.sx * clamp((c.aspect - .9) / .6), sy = P ? .13 : 0; c.setViewOffset(this.PW, this.PH, sx * this.PW, sy * this.PH, this.PW, this.PH); c.updateMatrixWorld();
+    const sx = P ? 0 : o.sx * clamp((c.aspect - .9) / .6), sy = P ? this.clear(o, f) : 0; c.setViewOffset(this.PW, this.PH, sx * this.PW, sy * this.PH, this.PW, this.PH); c.updateMatrixWorld();
     this.key.position.copy(o.t).add(o.key); this.key.target.position.copy(o.t); this.key.intensity = o.ki; this.key.color.copy(o.kc); this.key.angle = o.ka; this.key.shadow.camera.near = 1; this.key.shadow.camera.far = o.key.length() + 16;
     this.rimA.color.copy(o.rc); this.rimA.intensity = o.rim; this.rimA.position.copy(o.t).add(new THREE.Vector3(5, 3, -4)); this.rimA.target.position.copy(o.t); this.rimB.intensity = o.red; this.rimB.position.copy(o.t).add(new THREE.Vector3(-5, -3, -2)); this.rimB.target.position.copy(o.t);
     this.scene.environmentIntensity = o.env;
@@ -75,7 +75,14 @@ export class World {
     if (f.sew !== undefined) this.leather.sew(f.sew, f.fly);
     this.linkAt.forEach(([p, q], i) => this.link.setSpan(i, 0, cx > p - 60 && cx < q + 60 ? 1 : 0));
     this.r.info.reset(); this.post.mOut.uniforms.bloom.value = o.bloom; this.post.mOut.uniforms.expo.value = o.expo * (P ? 1.3 : 1);
-    this.post.render(this.scene, c, { focus: o.foc || dist, blur: f.noblur ? 0 : o.blur, time }); this.tris = this.r.info.render.triangles;
+    this.post.render(this.scene, c, { focus: o.foc || dist * (P ? this.m : 1), blur: f.noblur ? 0 : o.blur, time }); this.tris = this.r.info.render.triangles;
+  }
+  clear(o, f) { // on phones the name stands upright: step back and lift it until the whole word sits above the title
+    const c = this.cam, w = f.free ? 1 - ss(.05, .45, f.u) : 0; this.m = 1; if (w <= 0) return .13;
+    const px = c.position.clone(), px1 = 1 / this.vh, end = (x, y) => .5 - _v.set(x, y, .15).project(c).y * .5, room = Math.max(.2, f.free - 44 * px1), back = m => { c.position.copy(px).sub(o.t).multiplyScalar(m).add(o.t); c.updateMatrixWorld(); };
+    let m = 1, top, low; c.clearViewOffset();
+    for (let i = 0; i < 5; i++) { back(m); top = Math.min(end(7, -1.5), end(7, 1.5)); low = Math.max(end(-7.02, -1.5), end(-7.02, 1.5)); if (low - top <= room) break; m *= (low - top) / room * 1.002; }
+    const lift = Math.min(top - 16 * px1, Math.max(.13, low - f.free + 28 * px1)); this.m = lerp(1, m, w); back(this.m); return lerp(.13, lift, w);
   }
   // where the pointer ray meets a plane facing the camera's work
   hit(z = 0, out = new THREE.Vector3()) { const R = this.ray.ray, t = (z - R.origin.z) / R.direction.z; return out.copy(R.origin).addScaledVector(R.direction, t > 0 ? t : 1e3); }
