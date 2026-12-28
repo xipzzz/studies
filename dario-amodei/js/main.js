@@ -26,7 +26,7 @@ $('#knot-next').addEventListener('click', () => choose(pick + 1));
 let world = null, quality = coarse || small || (navigator.deviceMemory || 8) <= 4 ? 'low' : 'high';
 choose(0);
 
-function still(why) { root.classList.add('still'); root.dataset.why = why; canvas.remove(); $('#load').remove(); $$('img[data-src]').forEach(i => { i.src = i.dataset.src; }); measure(); byHash(); const f = () => mark(uAt(scrollY + vh * .4)); addEventListener('scroll', f, { passive: true }); addEventListener('resize', () => { measure(); f(); }); f(); if (why !== 'motion') $('#move').remove(); else $('#move').addEventListener('click', () => { try { sessionStorage.setItem('move', '1'); } catch { } location.reload(); }); }
+function still(why) { root.classList.add('still'); root.dataset.why = why; canvas.remove(); $('#load').remove(); const tall = matchMedia('(max-aspect-ratio: 3/2)'), shots = () => $$('img[data-src]').forEach(i => { const s = tall.matches && i.dataset.tall || i.dataset.src; if (i.getAttribute('src') !== s) i.src = s; }); /* narrow screens get a taller picture, so the name fits whole */ shots(); tall.addEventListener('change', shots); measure(); byHash(); const f = () => mark(uAt(scrollY + vh * .4)); addEventListener('scroll', f, { passive: true }); addEventListener('resize', () => { measure(); f(); }); f(); if (why !== 'motion') $('#move').remove(); else $('#move').addEventListener('click', () => { try { sessionStorage.setItem('move', '1'); } catch { } location.reload(); }); }
 
 const bar = $('#load i'), step = (n, d) => { bar.style.transform = `scaleX(${n / d})`; };
 async function boot() {
