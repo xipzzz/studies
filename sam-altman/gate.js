@@ -4,7 +4,7 @@ window.Gate = (() => {
   const S = window.Stage, top = document.getElementById('top'), stick = top && top.querySelector('.stick'), root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = (x) => (x = clamp(x), x * x * (3 - 2 * x));
   const none = { ready: Promise.resolve(), draw() {}, on: false }; if (!stick || !S || !S.ok) return none;
   const cv = document.createElement('canvas'); cv.id = 'gate'; cv.setAttribute('aria-hidden', 'true'); stick.prepend(cv);
-  const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); if (!gl) { cv.remove(); return none; }
+  const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); if (!gl) cv.remove();
   const VS = `#version 300 es
   in vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`;
   const FS = `#version 300 es
@@ -106,16 +106,19 @@ window.Gate = (() => {
   uniform float al;
   void main(){ v=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/res; asp=res.x/res.y; if(al<=0.){ o=vec4(0.); return; } vec2 q=(v-.5)*sc+foc; vec3 c=done(scene(q));
     c*=1.-.42*pow(S(.17,.0,v.y),1.5); vec2 m=vec2(v.x*asp,v.y); float n=1.-fbm(m*3.1)*.62-.62*min(1.,length((v-vec2(.47,.56))*vec2(asp,1.))/(.62*max(asp,1.)))+(n2(m*46.)-.5)*.05, a=al>=1.?1.:S(n-.05,n+.05,al*1.02-.13); c+=vec3(1.,.52,.20)*a*(1.-a)*1.6; o=vec4(clamp(c,0.,1.)*a,a); }`;
-  const G = { ready: null, on: true, t: 0, go: 0, tap: 0 }, small = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 800;
-  const PIC = [small ? 'gate-1s.webp' : 'gate-1.webp', 'gate-2.webp', small ? 'gate-3s.jpg' : 'gate-3.jpg', 'gate-4.webp', 'gate-5.webp', 'gate-6.webp'], A0 = 2048 / 1568, UN = ['res', 'foc', 'sc', 'par', 'lp', 'pq', 't', 'go', 'fly', 'tap', 'ring', 'al'];
+  const cutA = FS.indexOf('uniform sampler2D F;'), cutB = FS.indexOf('uniform float al;');
+  // the ring: its centre, the size of one unit, the shape of the picture. Wide windows and tall windows
+  const A0 = 2048 / 1568, view = (W, H, m = 1) => { const A = W / H, tall = A < .9, z = (tall ? .86 : 1.035) * m, sc = A > A0 ? [1 / z, A0 / A / z] : [A / A0 / z, 1 / z], f = tall ? [.5, .475] : [.5, Math.min(.345, sc[1] * .48 - .049)]; return { sc, foc: f, ring: [.5, .345, tall ? .0385 : .0505, 1 / A0] }; };
+  // Next draws the gate on the big canvas, so it gets the scene also when this small canvas can not start
+  none.scene = FS.slice(cutA, cutB); none.view = view; if (!gl) return none;
+  const G = { scene: none.scene, view, ready: null, on: true, t: 0, go: 0, tap: 0 }, small = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 800;
+  const PIC = [small ? 'gate-1s.webp' : 'gate-1.webp', 'gate-2.webp', small ? 'gate-3s.jpg' : 'gate-3.jpg', 'gate-4.webp', 'gate-5.webp', 'gate-6.webp'], UN = ['res', 'foc', 'sc', 'par', 'lp', 'pq', 't', 'go', 'fly', 'tap', 'ring', 'al'];
   let U = {}, tex = null;
   const off = () => { G.on = false; S.hold = false; S.homeAt = null; root.classList.remove('gated'); cv.remove(); };
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error('gate ' + gl.getShaderInfoLog(x)); return x; };
   const load = async (n) => { const src = 'art/' + n; try { return await createImageBitmap(await (await fetch(src)).blob()); } catch (e) { const im = new Image(); im.src = src; await im.decode(); return im; } };
   try { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); gl.useProgram(p); UN.forEach((n) => { U[n] = gl.getUniformLocation(p, n); }); 'ABCDEF'.split('').forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); } catch (e) { console.error(e); off(); return none; }
   G.ready = Promise.all(PIC.map(load)).then((l) => { tex = l.map((im, i) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, i === 2 ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (im.close) im.close(); return x; }); }).catch((e) => { console.warn('gate pictures', e); off(); });
-  // the ring: its centre, the size of one unit, the shape of the picture. Wide windows and tall windows
-  const view = (W, H) => { const A = W / H, tall = A < .9, z = tall ? .86 : 1.035, sc = A > A0 ? [1 / z, A0 / A / z] : [A / A0 / z, 1 / z], f = tall ? [.5, .475] : [.5, Math.min(.345, sc[1] * .48 - .049)]; return { sc, foc: f, ring: [.5, .345, tall ? .0385 : .0505, 1 / A0] }; };
   let cap = 0; const fit = () => { const w = stick.clientWidth || innerWidth, h = stick.clientHeight || innerHeight; cap = S.cap || 0; const d = Math.min(devicePixelRatio || 1, small ? 1.35 : 1.5, cap || 9, 2400 / w); const a = Math.round(w * d), b = Math.round(h * d); if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } G.dirty = true; };
   addEventListener('resize', fit); fit();
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); off(); });
@@ -124,9 +127,9 @@ window.Gate = (() => {
   G.draw = (dt, prog, seen, born) => {
     if (!G.on || !tex) return; const al = seen ? ease(G.go * 2.2) * (1 - ease((prog - (S.calm ? .45 : .70)) / .26)) : 0; if (born && G.go < 1) G.go = S.calm ? 1 : clamp(G.go + dt / 3.2);
     S.hold = seen && (al >= 1 || G.go < 1); root.classList.toggle('gated', seen && al > .5); if (al <= 0) { if (G.shown) { G.shown = false; cv.style.visibility = 'hidden'; } S.homeAt = null; if (seen && !born) S.hold = true; return; }
-    if (!G.shown) { G.shown = true; cv.style.visibility = ''; } if ((S.cap || 0) !== cap) fit(); if (!S.calm) G.t += dt; if (G.tap) { G.tap += dt; if (G.tap > 3) G.tap = 0; }
+    if (!G.shown) { G.shown = true; cv.style.visibility = ''; } if ((S.cap || 0) !== cap) fit(); if (!S.calm) G.t += dt * .75; if (G.tap) { G.tap += dt; if (G.tap > 3) G.tap = 0; }
     const W = cv.width, H = cv.height, { sc, foc, ring } = view(W, H), L = S.light, a = S.calm ? -.7 : G.t * .32 - .9; S.homeAt = [(ring[0] + Math.sin(a) * 4.7 * ring[2] - foc[0]) / sc[0] + .5, (ring[1] - Math.cos(a) * 4.7 * ring[2] / ring[3] - foc[1]) / sc[1] + .5];
-    gl.viewport(0, 0, W, H); const u = (n, ...x) => gl['uniform' + x.length + 'f'](U[n], ...x); u('res', W, H); u('sc', ...sc); u('foc', ...foc); u('par', S.calm ? 0 : S.par.x, S.calm ? 0 : S.par.y); u('lp', L.x, L.y); u('pq', (L.x - .5) * sc[0] + foc[0], (L.y - .5) * sc[1] + foc[1]); u('t', S.calm ? 12 : G.t + 6); u('go', S.calm ? 1 : ease(G.go * 1.25 - .25)); u('fly', S.calm ? 0 : ease(prog / .98) * 1.0); u('tap', G.tap); u('ring', ...ring); u('al', al); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.viewport(0, 0, W, H); const u = (n, ...x) => gl['uniform' + x.length + 'f'](U[n], ...x); u('res', W, H); u('sc', ...sc); u('foc', ...foc); u('par', S.calm ? 0 : S.par.x, S.calm ? 0 : S.par.y); u('lp', L.x, L.y); u('pq', (L.x - .5) * sc[0] + foc[0], (L.y - .5) * sc[1] + foc[1]); u('t', S.calm ? 12 : G.t + 6); u('go', S.calm ? 1 : ease(G.go * 1.25 - .25)); u('fly', S.calm ? 0 : ease(prog / .98) * (S.soft ? .28 : 1)); u('tap', G.tap); u('ring', ...ring); u('al', al); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return G;
 })();
