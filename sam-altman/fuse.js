@@ -117,13 +117,13 @@
       float sk=S(.40,.30,qf.y); vec3 pl=p; { vec4 BB=two(D,qf); pl=mix(p,lin(BB.rgb),S(.1,.6,BB.a)); } vec3 ev=pl*mix(vec3(.17,.20,.30),vec3(.20,.24,.36),sk); ev+=vec3(.95,.36,.13)*exp(-pow((qf.y-.355)/.085,2.))*S(.42,.36,qf.y)*.17; float water=S(.06,.16,p.b-p.r*.72)*S(.5,.6,qf.y);
       vec4 T=two(B,qf); vec3 G=lin(texture(C,qf).rgb), G2=lin(textureLod(C,qf,4.2).rgb), G3=lin(textureLod(C,qf,6.).rgb);
       // the new tower stands on the old rock
-      float base=.742+.016*sin(qf.x*31.)+.012*n2(qf*vec2(40.,20.))-.10*pow(abs(qf.x-.52)/.32,2.)*.35; float ground=S(base+.006,base-.006,qf.y); float a=T.a*ground; vec3 tw=lin(T.rgb/max(T.a,.01)); { float mo=max(0.,1.-length((qf-pq)*vec2(1.,.73))*3.2); tw=tw*vec3(.36,.40,.52)+tw*vec3(1.,.62,.36)*S(.52,.80,qf.x+.1*(qf.y-.5))*.30+tw*vec3(1.,.8,.55)*mo*mo*.8; } 
+      float base=.742+.016*sin(qf.x*31.)+.012*n2(qf*vec2(40.,20.))-.10*pow(abs(qf.x-.52)/.32,2.)*.35-.125*S(.76,.845,qf.x)-.07*S(.26,.18,qf.x); float ground=S(base+.006,base-.006,qf.y); float a=T.a*ground; vec3 tw=lin(T.rgb/max(T.a,.01)); { float mo=max(0.,1.-length((qf-pq)*vec2(1.,.73))*3.2); tw=tw*vec3(.36,.40,.52)+tw*vec3(1.,.62,.36)*S(.52,.80,qf.x+.1*(qf.y-.5))*.30+tw*vec3(1.,.8,.55)*mo*mo*.8; } 
       float bl=.55+.75*n2(vec2(qf.x*46.,qf.y*60.)+t*.22); G=pow(G,vec3(1.25)); float gl=lum(G); G=mix(vec3(gl),G,1.5)*mix(vec3(1.,.74,.44),vec3(.70,.95,1.12),S(-.02,.10,G.b-G.r)); G=max(G,0.); G2*=vec3(1.,.74,.46); float sweep=exp(-pow((fract(t*.07)*1.3-.15-(1.-qf.y))/.035,2.)); if(tap>0.) sweep+=1.4*exp(-pow((tap*.55-(.80-qf.y))/.045,2.));
       ev=mix(ev,tw*1.12+G*(1.75*bl+1.8*sweep),a); ev+=G2*1.25*mix(.55,1.,ground)+G3*vec3(1.,.7,.45)*.55; ev+=p*G3*3.2*(1.-a);
       ev+=G2*vec3(1.,.72,.42)*0.; vec2 rf=vec2(qf.x+.004*sin(qf.y*300.+t*2.),1.52-qf.y); ev+=water*lin(textureLod(C,vec2(rf.x-.12,rf.y),5.).rgb)*.35;
       // carriers with lamps go round the tower, some behind it
-      for(int i=0;i<16;i++){ float fi=float(i), z=h(vec2(fi,2.)), y=.10+.56*z, R=.16+.30*y+.05*h(vec2(fi,4.)), w=t*(.05+.05*h(vec2(fi,9.)))*(mod(fi,2.)*2.-1.)+fi*1.7; vec2 pp=vec2(.52+cos(w)*R,y+sin(w)*.028); float hid=step(sin(w),0.)*a; vec2 dd=(qf-pp)*vec2(1.,.73); float l=exp(-dot(dd,dd)*700000.)*2.2+exp(-dot(dd,dd)*30000.)*.16; ev+=mix(vec3(1.,.72,.42),vec3(.5,.85,1.),step(.6,z))*l*(1.-hid); }
-      vec2 bm=qf-vec2(.522,.06); float be=exp(-pow(bm.x/(.0022+.010*max(-bm.y,0.)),2.))*S(.02,-.02,bm.y); ev+=vec3(.55,.85,1.)*be*.5;
+      for(int i=0;i<16;i++){ float fi=float(i), z=h(vec2(fi,2.)), y=.10+.56*z, R=.17+.24*y+.05*h(vec2(fi,4.)), w=t*(.05+.05*h(vec2(fi,9.)))*(mod(fi,2.)*2.-1.)+fi*1.7; float sn=sin(w), dp=1./(1.-.33*sn); vec2 pp=vec2(.518+cos(w)*R*dp*.92,.362+(y-.362)*dp-cos(w)*R*.075); float hid=step(sn,0.)*a; vec2 dd=(qf-pp)*vec2(1.,.73); float l=exp(-dot(dd,dd)*700000.)*2.2+exp(-dot(dd,dd)*30000.)*.16; ev+=mix(vec3(1.,.72,.42),vec3(.5,.85,1.),step(.6,z))*l*(1.-hid); }
+      vec2 bm=qf-vec2(.518,.02); float be=exp(-pow(bm.x/(.0022+.010*max(-bm.y,0.)),2.))*S(.02,-.02,bm.y); ev+=vec3(.55,.85,1.)*be*.5;
       c=mix(c,ev,fu); }
     float lnl=exp(-pow(f/.0011,2.)); c+=vec3(1.,.80,.52)*(lnl*1.7+exp(-pow(f/.010,2.))*.22+exp(-abs(f)*26.)*.05)*go*(.8+.2*sin(t*3.+qf.y*30.));
     c+=p*vec3(1.,.75,.45)*exp(-abs(f)*18.)*.55*go; 
