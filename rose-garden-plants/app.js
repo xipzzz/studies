@@ -1,0 +1,74 @@
+import { Stage, T, U, clamp, mix } from './stage.js';
+import { Ants } from './ants.js';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st=new Stage($('#scene')); window.__st=st;
+const CFG={
+ poinsettia:{file:'models/poinsettia.bin',bytes:2394744,mid:2,potR:.60,home:{az:.16,el:.26,d:10.2,x:0,y:2.08,z:0},el:[-.05,1.35],aspect:.98},
+ kalanchoe:{file:'models/kalanchoe.bin',bytes:1816108,mid:2,potR:.64,home:{az:.2,el:.24,d:9.4,x:0,y:1.98,z:0},el:[-.05,1.35],aspect:.86},
+ pitcher:{file:'models/pitcher.bin',bytes:1929612,mid:2.5,hangs:1,home:{az:.34,el:.10,d:11,x:.05,y:2.52,z:.1},el:[-.5,1.2],aspect:.84,dust:2.35},
+};
+const S={name:null,part:null};
+// ---------- words
+const PARTS={
+ poinsettia:[['bract','Red leaves','These are not petals. They are leaves that turn red. They call insects to the tiny flowers.'],['cyath','Real flowers','Here they are! The real flowers are these tiny yellow and green cups in the middle.'],['leaf','Green leaves','Green leaves catch light and make food for the whole plant.'],['stem','Stem','A cut stem drips white, sticky sap. It can make skin itch, so wash your hands after you touch it.']],
+ kalanchoe:[['floret','Flowers','Small flowers grow close together in big bunches, high above the leaves.'],['bud','Buds','Each bud is a flower that is still closed. Tap one and watch it open.'],['kleaf','Thick leaves','Fat leaves hold water for dry days. Keep cats and dogs away: eating this plant can make them very sick.'],['kstem','Stems','Tall stems push the flowers up, where insects can find them.']],
+ pitcher:[['pitcher','Jug','This jug is part of a leaf! It grows at the very tip and holds a trap inside.'],['lip','Rim','Sweet nectar under the rim calls ants. When the rim is wet, it is very slippery.'],['lid','Lid','The lid makes nectar under it too. Insects come close for a drink.'],['tendril','Vine','The leaf tip grows into a thin vine. Then the end of the vine swells up into a jug.'],['nleaf','Leaves','Wild pitcher plants grow in soil with very little food. So they eat insects too.'],['fluid','Liquid','Insects fall in here and drown. Then the plant turns them into food.']],
+};
+const near={};
+function spots(P){ const s=st, n=P.name; if(n==='poinsettia'){ const H=P.meta.front; near[n]={ bract:{p:[.94,3.01,1.16],h:[-.84,3.4,.71],v:{az:.28,el:.62,d:3.9,x:.42,y:3.0,z:1.3}}, cyath:{p:[H[0],H[1]+.06,H[2]],v:{az:.24,el:.86,d:1.75,x:H[0],y:H[1]+.02,z:H[2]}}, leaf:{p:[-.59,2.12,1.88],v:{az:-.22,el:.2,d:4.2,x:-.35,y:2.1,z:1.1}}, stem:{p:[.02,1.86,.07],h:[.46,1.86,-.34],v:{az:.16,el:.0,d:3.5,x:.2,y:1.95,z:-.1}} }; }
+  if(n==='kalanchoe'){ const f=P.fl, best=(t)=>{ let b=-1e9,o=0; for(let i=0;i<f.n;i++){ const q=f.pos[i]; if(t(i))continue; const k=q.z+q.x*.25; if(k>b){b=k;o=i} } return f.pos[o]; }; const h=P.meta.heads.slice().sort((a,b)=>(b[2]+b[0]*.2)-(a[2]+a[0]*.2)); const a=h[0]; const fo=best(i=>f.goal[i]<.8); P.hero=a;
+    near[n]={ floret:{p:fo.toArray(),v:{az:.3,el:.66,d:2.5,x:fo.x*.9,y:fo.y-.02,z:fo.z*.9}}, bud:{p:[-.95,2.83,1],v:{az:-.42,el:.24,d:2.5,x:-.66,y:2.86,z:.9}}, kleaf:{p:[-.39,1.52,.74],v:{az:.1,el:.42,d:3.9,x:.0,y:1.5,z:.7}}, kstem:{p:[.72,2.51,.44],v:{az:-.1,el:.08,d:4.3,x:0,y:2.6,z:.4}} }; }
+  if(n==='pitcher'){ const m=P.meta; near[n]={ pitcher:{p:m.body,v:{az:.42,el:.05,d:3.7,x:m.body[0],y:1.12,z:1.5}}, lip:{p:m.rim[0],v:{az:.3,el:.62,d:1.75,x:m.mouth[0],y:m.mouth[1],z:m.mouth[2]}}, lid:{p:[.22,1.92,1.57],v:{az:.75,el:.14,d:2.0,x:m.lid[0],y:m.lid[1]-.15,z:m.lid[2]-.1}}, tendril:{p:s.spot(P,'tendril',[0,0,1],(x,y,z)=>x>-.1&&x<.5&&y>2.35&&y<2.6),v:{az:1.35,el:-.02,d:5.2,x:.15,y:1.6,z:1.1}}, nleaf:{p:[-.01,3.92,.23],v:{az:.4,el:.42,d:5.2,x:.1,y:3.6,z:.3}}, fluid:{p:m.fluid,v:{az:.12,el:.30,d:2.3,x:m.fluid[0],y:m.fluid[1]+.12,z:m.fluid[2]-.05},open:1} }; } }
+// ---------- labels that sit on the plant
+const tags=$('#tags');
+function drawTags(){ const P=st.cur; tags.innerHTML=PARTS[P.name].map(([k,t])=>`<button class="tag" data-k="${k}" id="tag-${k}"><i></i><span>${t}</span></button>`).join(''); tags.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.k)); }
+function moveTags(){ const P=st.cur,n=near[P.name]; if(!n)return; for(const b of tags.children){ const s=n[b.dataset.k]; if(!s||!s.p){b.hidden=true;continue} let hide=b.dataset.k==='fluid'&&openK<.6; const [x,y,z]=st.screen(S.part!==b.dataset.k&&s.h||s.p); const on=S.part===b.dataset.k; if(S.part&&!on)hide=true; if(quiet)hide=true; if(x<4||y<4||x>st.w-4||y>st.h-4||z>1)hide=true; b.classList.toggle('off',hide); b.classList.toggle('on',on); b.classList.toggle('left',x>st.w-150); b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
+let quiet=false;
+function pick(k){ const P=st.cur; if(k===S.part||!k){ return rest(); } const e=PARTS[P.name].find(a=>a[0]===k); if(!e)return; S.part=k; quiet=false; const q=near[P.name][k]; if(q.open)look(true); const narrow=st.w/st.h<.75?1.12:1; st.to({...q.v,d:q.v.d*narrow*(st.w<600?1.1:1)},1.35);
+  const same={bud:['floret'],bract:['bract'],pitcher:['pitcher','panel','inner'],fluid:['fluid','inner']}[k]||[k]; st.focus(P,k==='bud'||k==='floret'?['floret']:same); say(e[1],e[2]); $$('#parts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('#back').hidden=false; seen(P.name,k); }
+function rest(){ S.part=null; quiet=false; st.focus(st.cur,null); st.home(); say(); $$('#parts button').forEach(b=>b.setAttribute('aria-pressed',false)); $('#back').hidden=true; }
+function say(t,x){ const b=$('#say'); b.innerHTML=''; const a=document.createElement(t?'h3':'p'); a.textContent=t||HOOK[S.name]; b.append(a); if(t){ const p=document.createElement('p'); p.textContent=x; b.append(p);} b.classList.toggle('hook',!t); }
+const HOOK={poinsettia:'Its big red petals are not petals at all.',kalanchoe:'Hundreds of tiny flowers in one pot.',pitcher:'A plant that catches ants.'};
+const NAME={poinsettia:['Poinsettia','圣诞红'],kalanchoe:['Kalanchoe','长寿花'],pitcher:['Pitcher plant','猪笼草']};
+const found={}; function seen(n,k){ (found[n]||=new Set).add(k); drawParts(); }
+function drawParts(){ const n=S.name; $('#parts').innerHTML=PARTS[n].map(([k,t])=>`<button id="part-${k}" data-k="${k}" aria-pressed="${S.part===k}" class="${found[n]?.has(k)?'seen':''}">${t}</button>`).join(''); $$('#parts button').forEach(b=>b.onclick=()=>pick(b.dataset.k)); const c=found[n]?.size||0,a=PARTS[n].length; $('#count').textContent=c?`${c} of ${a} found`:'Tap a part'; }
+// ---------- 1. turn it red
+let redTo=1, grow=null;
+const nightEl=$('#night'); const nightText=()=>{ const h=+nightEl.value; $('#nightOut').textContent=`${h} hours dark`; nightEl.style.setProperty('--p',(h-8)/8); $('#dark').style.width=h/24*100+'%'; $('#dark').textContent=h>9?'Night':'Night'; $('#day').textContent='Day'; };
+nightEl.oninput=()=>{ nightText(); if(!grow){ redTo=0; $('#redSay').textContent='Now it is all green. Press the button and wait for red.'; } };
+$('#grow').onclick=()=>{ if(grow)return; const h=+nightEl.value; if(S.part)rest(); quiet=true; U.red.value=Math.min(U.red.value,.02); redTo=0; grow={t:0,h,to:h<12?0:h===12?.42:h===13?.66:1}; $('#grow').disabled=true; nightEl.disabled=true; };
+function growStep(dt){ if(grow){ grow.t+=dt; const W=8, wk=1.15, k=grow.t/(W*wk); const ph=(grow.t/wk)%1, dark=grow.h/24; const n=clamp((Math.sin((ph-.25)*2*Math.PI)*.5+.5)*1.5-(1-dark)*1.05,0,1); U.night.value+=(n*.8-U.night.value)*(1-Math.exp(-dt*9)); redTo=grow.to*clamp((k-.12)/.86,0,1); U.red.value+=(redTo-U.red.value)*(1-Math.exp(-dt*5)); $('#redSay').textContent=`Week ${Math.min(8,Math.floor(k*8)+1)} of 8`; $('#bar').style.width=clamp(k,0,1)*100+'%';
+    if(k>=1){ const h=grow.h; grow=null; quiet=false; $('#grow').disabled=nightEl.disabled=false; $('#redSay').textContent=h<12?'Still green. The nights were too short. Try longer nights.':h<14?'A little red. Longer nights work better. Try 14.':'Red all over! Long, dark nights tell the leaves to turn red.'; } }
+  else { U.night.value+=(0-U.night.value)*(1-Math.exp(-dt*3)); U.red.value+=(redTo-U.red.value)*(1-Math.exp(-dt*3.2)); } }
+// ---------- 2. open the buds
+let wild=0; const fl=()=>st.plants.kalanchoe?.fl;
+function flowerStep(dt){ const f=fl(); if(!f)return; let ch=false; for(let i=0;i<f.n;i++){ const d=f.goal[i]-f.open[i]; if(Math.abs(d)>.002){ f.open[i]+=clamp(d,-dt*.9,dt*.9)*.9; ch=true; } } if(ch)f.attr.needsUpdate=true; U.wild.value+=(wild-U.wild.value)*(1-Math.exp(-dt*3)); }
+function tally(){ const f=fl(); let n=0; for(let i=0;i<f.n;i++) n+=f.goal[i]>.4; $('#openN').textContent=n; $('#openAll').textContent=n===f.n?'Close them again':'Open all the buds'; }
+function bloom(i){ const f=fl(), q=f.pos[i]; let c=0; const near_=[...Array(f.n).keys()].filter(j=>f.goal[j]<.4&&f.pos[j].distanceTo(q)<.17).sort((a,b)=>f.pos[a].distanceTo(q)-f.pos[b].distanceTo(q)); near_.forEach((j,k)=>setTimeout(()=>{f.goal[j]=.85+Math.random()*.15;tally()},k*70)); return near_.length; }
+$('#openAll').onclick=()=>{ const f=fl(); const all=$('#openAll').textContent.startsWith('Close'); if(S.part)rest(); for(let i=0;i<f.n;i++){ const d=all?Math.random()*900:(f.pos[i].x+1.6)*520+Math.random()*350; setTimeout(()=>{ f.goal[i]=all?(f.ripe[i]>.52?clamp(.55+(f.ripe[i]-.52)*1.6,0,1):0):.82+Math.random()*.18; if(i%9===0||i===f.n-1)tally(); },d); } setTimeout(tally,2600); };
+$$('#kind button').forEach(b=>b.onclick=()=>{ wild=+b.dataset.w; $$('#kind button').forEach(c=>c.setAttribute('aria-pressed',c===b)); $('#kindSay').textContent=wild?'In the wild, each flower has just 4 petals. Can you count them?':'Growers made this kind. Extra petals make each flower look like a tiny rose.'; S.part=null; st.focus(st.cur,null); const q=near.kalanchoe.floret.v; quiet=true; st.to({...q,d:1.5*(st.w<600?1.15:1),el:.8},1.4); $('#back').hidden=false; $$('#parts button').forEach(c=>c.setAttribute('aria-pressed',false)); });
+// ---------- 3. ants
+let ants=null, openK=0, openTo=0; const score={dry:null,wet:null};
+function look(o){ openTo=o===undefined?(openTo?0:1):+o; $('#inside').setAttribute('aria-pressed',!!openTo); $('#inside').textContent=openTo?'Close the jug':'Look inside'; }
+$('#inside').onclick=()=>{ look(); if(openTo&&!S.part){ quiet=true; $('#back').hidden=false; st.to({...near.pitcher.fluid.v,d:2.9*(st.w<600?1.1:1),y:1.12,el:.2},1.4); } };
+$$('#rim button').forEach(b=>b.onclick=()=>{ if(ants.busy)return; const w=b.dataset.w==='1'; ants.setWet(w); $$('#rim button').forEach(c=>c.setAttribute('aria-pressed',c===b)); $('#antSay').textContent=w?'It rains. Now the rim is wet and shiny.':'The sun dries the rim.'; antView(); });
+function antView(){ S.part=null; st.focus(st.cur,null); quiet=true; $('#back').hidden=false; $$('#parts button').forEach(c=>c.setAttribute('aria-pressed',false)); st.to({...near.pitcher.lip.v,el:openTo?.42:.66,d:(openTo?2.35:1.95)*(st.w<600?1.12:1),y:near.pitcher.lip.v.y-(openTo?.28:.02)},1.4); }
+$('#send').onclick=()=>{ if(ants.busy)return; antView(); const k=ants.wet?'wet':'dry'; score[k]=0; bars(); $('#send').disabled=true; $$('#rim button').forEach(c=>c.disabled=true); $('#antSay').textContent='Ten ants go for a walk.'; ants.send(r=>{ score[k]=r.fell; bars(); if(r.over){ $('#send').disabled=false; $$('#rim button').forEach(c=>c.disabled=false); const o=k==='wet'?'dry':'wet'; $('#antSay').textContent=`${r.fell} of 10 fell in. ${score[o]===null?(k==='dry'?'Now make the rim wet and try again.':'Now try a dry rim.'):'Scientists counted too: 24 of 100 ants fell from a dry rim, 82 of 100 from a wet one.'}`; } }); };
+function bars(){ for(const k of['dry','wet']){ const v=score[k]; $(`#b-${k}`).style.width=(v||0)*10+'%'; $(`#n-${k}`).textContent=v===null?'not yet':v+' of 10'; } }
+function pitStep(dt){ const P=st.plants.pitcher; if(!P||!ants)return; ants.now=st.time; ants.step(dt); openK+=(openTo-openK)*(1-Math.exp(-dt*5)); const m=P.M.panel, f=P.meta.front; const k=openK; m.visible=k<.985; m.material.userData.fade.value=1-clamp((k-.35)/.6,0,1); m.material.depthWrite=k<.3; m.castShadow=k<.3; const b=m.userData.b||=m.position.clone(); m.position.set(b.x+f[0]*k*.34+k*.10,b.y-k*.05,b.z+f[2]*k*.34); P.M.fluid.visible=k>.02||true; }
+// ---------- start, switch
+st.before.push(dt=>{ const n=S.name; if(n==='poinsettia')growStep(dt); else U.night.value+=(0-U.night.value)*(1-Math.exp(-dt*4)); if(n==='kalanchoe')flowerStep(dt); if(n==='pitcher')pitStep(dt); st.dims(dt); moveTags(); });
+st.tap=h=>{ const P=st.cur; if(!h||h.part==='soil'||h.part==='pot'){ if(S.part||quiet)rest(); return; } let k=h.part; if(k==='floret'){ const f=fl(); if(f.goal[h.i]<.4){ bloom(h.i); S.part||seen('kalanchoe','bud'); return; } } k={panel:'pitcher',inner:openK>.5?'fluid':'pitcher'}[k]||k; if(k!==S.part)pick(k); };
+const loading={};
+async function go(n,first){ if(S.name===n)return; if(grow)return; S.name=n; S.part=null; quiet=false; document.documentElement.dataset.plant=n; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===n)); $$('.act').forEach(a=>a.hidden=a.dataset.p!==n); $('#name').textContent=NAME[n][0]; $('#zh').textContent=NAME[n][1]; say(); drawParts(); $('#back').hidden=true;
+  const w=$('#wait'); if(!st.plants[n]){ w.hidden=false; tags.innerHTML=''; try{ await (loading[n]||=st.load(n,CFG[n],p=>{ if(S.name===n){$('#waitBar').style.width=p*100+'%'} })); }catch(e){ w.hidden=false; $('#waitText').textContent='The 3D plant could not load. Please refresh the page.'; console.error(e); return; } if(S.name!==n)return; }
+  w.hidden=true; const P=st.plants[n]; if(!near[n]){ spots(P); if(n==='pitcher')ants=new Ants(P); if(n==='kalanchoe')tally(); } st.show(n,true); const v=CFG[n].home; st.view.az=v.az-.55; st.view.d*=1.1; st.to({...v,d:v.d*st.fit()},1.8); st.isHome=true; drawTags();
+  const hash=n==='pitcher'?'pitcher-plant':n; if(!first&&location.hash!=='#'+hash) try{history.replaceState(null,'','#'+hash)}catch{location.hash=hash} 
+  if(first) setTimeout(async()=>{ for(const k in CFG) await (loading[k]||=st.load(k,CFG[k])).catch(()=>{}); },1500); }
+$$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p)); $('#back').onclick=rest;
+$('#tabs').onkeydown=e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d)return; const b=$$('#tabs button'),i=(b.indexOf(document.activeElement)+d+3)%3; b[i].focus(); go(b[i].dataset.p); };
+const fromHash=()=>({'#kalanchoe':'kalanchoe','#pitcher-plant':'pitcher','#poinsettia':'poinsettia'})[location.hash]; addEventListener('hashchange',()=>{const h=fromHash();h&&go(h)});
+nightText(); bars(); go(fromHash()||'poinsettia',true);
+// ---------- quiz
+$$('.q').forEach(q=>{ q.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const ok=b.dataset.ok==='1'; q.querySelectorAll('button').forEach(c=>{c.classList.toggle('yes',c===b&&ok);c.classList.toggle('no',c===b&&!ok)}); q.querySelector('output').textContent=ok?q.dataset.yes:q.dataset.no; }); });
+window.__app={go,pick,rest,S,look,ants:()=>ants,near,score};

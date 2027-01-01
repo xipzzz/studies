@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-plant="poinsettia">
+<head>
+<meta charset="utf-8">
+<title>Meet the plants of A1 Rose Garden</title>
+<meta name="description" content="Turn, tap and grow three greenhouse plants in 3D: poinsettia, kalanchoe and pitcher plant.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="show">
+  <div id="stage">
+    <canvas id="scene" tabindex="0" aria-label="3D plant. Drag to turn it, pinch or scroll to zoom, tap a part to learn about it."></canvas>
+    <div id="tags"></div>
+    <div id="wait"><p id="waitText">Bringing in the plant</p><div><b id="waitBar"></b></div></div>
+    <button id="back" hidden>Whole plant</button>
+  </div>
+  <div id="side">
+    <header><h1>Meet the plants of A1&nbsp;Rose&nbsp;Garden</h1></header>
+    <div id="tabs" role="tablist" aria-label="Plants">
+      <button role="tab" data-p="poinsettia" id="t1">Poinsettia</button><button role="tab" data-p="kalanchoe" id="t2">Kalanchoe</button><button role="tab" data-p="pitcher" id="t3">Pitcher plant</button>
+    </div>
+    <div id="info">
+      <h2><span id="name">Poinsettia</span> <span id="zh" lang="zh">圣诞红</span></h2>
+      <div id="say" aria-live="polite" class="hook"><p>Its big red petals are not petals at all.</p></div>
+      <p id="count">Tap a part</p><div id="parts"></div>
+    </div>
+    <div class="act" data-p="poinsettia">
+      <h3>Turn it red</h3>
+      <label for="night">How long is each night? <output id="nightOut" for="night"></output></label>
+      <div id="clock" aria-hidden="true"><span id="day"></span><span id="dark"></span></div>
+      <input id="night" type="range" min="8" max="16" step="1" value="10">
+      <div class="row"><button class="go" id="grow">Grow for 8 weeks</button></div>
+      <div class="line"><b id="bar"></b></div>
+      <p id="redSay" aria-live="polite">Pick a night, then press the button.</p>
+    </div>
+    <div class="act" data-p="kalanchoe" hidden>
+      <h3>Open the buds</h3>
+      <p><strong id="openN">0</strong> flowers are open. Tap the round buds to open more.</p>
+      <div class="row"><button class="go" id="openAll">Open all the buds</button></div>
+      <div class="seg" id="kind" role="group" aria-label="Kind of flower"><button data-w="0" aria-pressed="true" id="k0">Garden flower</button><button data-w="1" aria-pressed="false" id="k1">Wild flower</button></div>
+      <p id="kindSay" aria-live="polite">Look close. How many petals can you see?</p>
+    </div>
+    <div class="act" data-p="pitcher" hidden>
+      <h3>Will the ants slip?</h3>
+      <div class="seg" id="rim" role="group" aria-label="Rim"><button data-w="0" aria-pressed="true" id="r0">Dry rim</button><button data-w="1" aria-pressed="false" id="r1">Wet rim</button></div>
+      <div class="row"><button class="go" id="send">Send 10 ants</button><button class="go two" id="inside" aria-pressed="false">Look inside</button></div>
+      <dl id="bars"><dt>Dry</dt><dd><i><b id="b-dry"></b></i><span id="n-dry"></span></dd><dt>Wet</dt><dd><i><b id="b-wet"></b></i><span id="n-wet"></span></dd></dl>
+      <p id="antSay" aria-live="polite">Guess first: how many will fall in?</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="band">
+  <h2>What did you find?</h2>
+  <div class="qs">
+    <div class="q" data-yes="Yes! The red parts are leaves." data-no="Look again. Tap Real flowers on the poinsettia."><p>Where is the real flower of a poinsettia?</p><button data-ok="0">The big red parts</button><button data-ok="1">The tiny yellow cups</button><output></output></div>
+    <div class="q" data-yes="Yes! About 14 hours of dark, for 8 to 10 weeks." data-no="Try it above with 8 hours of night."><p>What makes the leaves turn red?</p><button data-ok="1">Long, dark nights</button><button data-ok="0">Lots of sun</button><output></output></div>
+    <div class="q" data-yes="Yes! Water makes the rim slippery." data-no="Send ten ants on a dry rim and see."><p>When do more ants slip into the jug?</p><button data-ok="0">When the rim is dry</button><button data-ok="1">When the rim is wet</button><output></output></div>
+  </div>
+</section>
+
+<section id="film" class="band">
+  <h2>Watch them grow</h2>
+  <video src="film/rose-garden-plants.mp4" poster="film/poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="A short film of the three plants in 3D, with soft music"></video>
+</section>
+
+<footer class="band">
+  <h2>Where the facts come from</h2>
+  <ul>
+    <li>Red leaves and long nights: <a href="https://hgic.clemson.edu/factsheet/poinsettia/">Clemson University</a> and <a href="https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/five-facts-about-poinsettia/">University of Florida</a></li>
+    <li>Sticky sap: <a href="https://extension.umn.edu/gardening-minnesota/poinsettia">University of Minnesota</a></li>
+    <li>Kalanchoe leaves, petals and pet warning: <a href="https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/">North Carolina State University</a></li>
+    <li>Ants on dry and wet rims: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC521129">Bohn and Federle, 2004</a>, tested on a close cousin, Nepenthes alata</li>
+    <li>How the trap works: <a href="https://www.botanic.cam.ac.uk/learning/trails/design-technology/hanging-pitcher-plant-nepenthes/">Cambridge University Botanic Garden</a></li>
+  </ul>
+  <p class="credit">The 3D plants are our own models. Sizes and the number of leaves are our best guess from photos. <a href="THREE-LICENSE.txt">three.js licence</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
