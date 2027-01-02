@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unofficial tea hills study</title>
+<meta name="description" content="An unofficial design study: a live 3D walk through the tea hills of Sungei Palas in Cameron Highlands, Malaysia. Scrolling moves the camera over the tea rows, up wooden stairs and out to a lookout deck. Then the same hill goes back to bare forest and shows the history of BOH tea, from before 1929 to 2007. Last, one handful of leaf goes from the hill through the tea factory to the cup, and changes on the way.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="../way-back.js" data-place="under" data-to="https://mengliang.framer.website/" data-label="portfolio"></script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><img id="poster" src="poster.jpg" alt=""><canvas id="view"></canvas><canvas id="melt" aria-hidden="true"></canvas><div id="fog"></div><div id="veil"></div></div>
+
+<header>
+  <a href="#top" id="name">Sungei Palas</a>
+  <a href="#y0" id="toPast">History</a>
+  <a href="#f0" id="toIn">Leaf to tea</a>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Turn the sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M3.5 9.2h3.6L12 5v14l-4.900-4.200H3.500z"/><path class="w1" d="M15.200 9a4.200 4.200 0 0 1 0 6"/><path class="w2" d="M17.700 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M15.800 9.300l5.400 5.400M21.200 9.300l-5.400 5.4"/></svg></button>
+</header>
+
+<main id="walk">
+  <section class="first" id="top" style="--t:0">
+    <div>
+      <h1>Tea hills of Sungei Palas</h1>
+      <p>Brinchang, Cameron Highlands, Malaysia</p>
+      <div id="load" role="status"><i></i><span>Planting the tea</span></div>
+    </div>
+  </section>
+  <section style="--t:.17"><div><h2>Every row follows the hill</h2><p>The bushes are planted along the slope, so the rows draw the shape of the land.</p></div></section>
+  <section style="--t:.38"><div><h2>Up through the tea</h2><p>Wooden stairs climb about 15 metres, from the lower path to the courtyard.</p></div></section>
+  <section style="--t:.585"><div><h2>A long, thin building</h2><p>The tea centre is 145 metres long and only 9 metres wide. On this side, cut logs fill the steel frames.</p><p class="shut">The tea centre is closed for the night.</p></div></section>
+  <section style="--t:.80"><div><h2>Out over the valley</h2><p>The deck hangs past the edge of the slope and looks north, to more tea.</p><p class="shut">Closed for the night. Nobody is here.</p></div></section>
+  <section style="--t:.955"><div><h2>The old tree stayed</h2><p>The centre was finished in 2006. The big tree beside it was kept.</p></div></section>
+</main>
+
+<section id="past" aria-label="The history of BOH tea in Cameron Highlands">
+  <div class="y" id="y0"><div><h2>Before the tea</h2><p>Forest covered the highlands, and the Semai people already lived there.</p></div></div>
+  <div class="y" id="y1"><div><h2>1929</h2><p>J. A. Russell started BOH, named after the Bohea tea hills in China. With A. B. Milne, a planter from Ceylon, he made the first highland tea garden in the country. It was at Habu, south of here.</p></div></div>
+  <div class="y" id="y2"><div><h2>1930s</h2><p>BOH built its first tea factory, at Habu. Russell died in 1933, and his wife Kathleen kept the business in the family.</p></div></div>
+  <div class="y" id="y3"><div><h2>The war years</h2><p>Japanese forces took over the estate, and most of it was abandoned.</p></div></div>
+  <div class="y" id="y4"><div><h2>After the war</h2><p>BOH took over Sungei Palas, the garden on this page. The land was in bad shape, and they brought it back. Some sources say the 1950s, others the 1960s.</p></div></div>
+  <div class="y" id="y5"><div><h2>1966</h2><p>Tristan Russell, the founder’s son, became chairman. In his time BOH grew to four gardens and made tea with modern machines.</p></div></div>
+  <div class="y" id="y6"><div><h2>2007</h2><p>The tea centre opened on this hill. ZLG Design drew it, and it was built from November 2005 to July 2006.</p><div class="try" id="site"><div class="row"><button type="button">Play</button></div><p class="out"></p></div></div></div>
+</section>
+
+<section id="inside" aria-label="From leaf to tea">
+  <div class="y" id="f0"><div><h2>Picked</h2><p>It starts with young shoots. The bushes are picked about every three weeks, by hand or with a cutting machine that two people carry. How much would you pick?</p><p class="shut">It is night, so nobody is picking. Choose Morning to pick.</p><div class="try" id="pick"><div class="row"></div><p class="out"></p></div></div></div>
+  <div class="y" id="f1"><div><h2>Step inside</h2><p>Old machines stand in the tea centre, beside panels about tea. From here, the tour goes on to the factory next door.</p><p class="shut">Closed for the night.</p></div></div>
+  <div class="y" id="f2"><div><h2>1935</h2><p>Danish owners had this garden before BOH. Two visitors wrote that the factory opened in 1935, and again in 1972. BOH’s own pages don’t give a year.</p><p class="shut">The factory is closed for the night.</p></div></div>
+  <div class="y" id="f3"><div><h2>Soft</h2><p>First the fresh leaves rest in long troughs. Air blows through them for 12 to 20 hours, until they are soft enough to bend.</p><p class="shut">The fans are off for the night.</p></div></div>
+  <div class="y" id="f4"><div><h2>Rolled</h2><p>Machines from the 1930s press and twist the soft leaves. The leaves tear, and their juice meets the air.</p><p class="shut">The machines are off for the night.</p></div></div>
+  <div class="y" id="f5"><div><h2>Copper</h2><p>The torn leaves ride on slow belts, and the air turns them copper. When would you stop?</p><p class="shut">The belts are still for the night.</p><div class="try" id="wait2"><div class="row"></div><p class="out"></p></div></div></div>
+  <div class="y" id="f6"><div><h2>Dried</h2><p>Hot air stops the change in 10 to 20 minutes. The leaves come out dry, curled and black. Burning rubber tree wood makes the heat.</p><p class="shut">The fire is out for the night.</p></div></div>
+  <div class="y" id="f7"><div><h2>Sorted</h2><p>Shaking sieves take out the stalks and sort the tea by size.</p><p class="shut">The sieves are off for the night.</p></div></div>
+  <div class="y" id="f8"><div><h2>In the cup</h2><p>Tasters brew a little of every tea, then sip it. How long for your cup?</p><div class="try" id="brew"><div class="row"></div><p class="out"></p></div></div></div>
+</section>
+
+<div id="tools">
+  <div id="times" role="group" aria-label="Time of day"></div>
+  <label id="mistL" for="mist">Mist <input id="mist" type="range" min="0" max="3" step="0.05" value="1"></label>
+</div>
+<div id="climb" aria-hidden="true"><svg preserveAspectRatio="none"><path class="a"/><path class="b"/></svg><b></b><span></span></div>
+<nav id="years" class="line" aria-label="Jump to a year"></nav>
+<nav id="stops" class="line" aria-label="Jump to a place in the factory"></nav>
+<p id="wait" role="status"></p>
+
+<footer>
+  <div class="in">
+    <h2>An unofficial design study</h2>
+    <p class="big">This page is a personal study of a real place. BOH did not make it, ask for it or approve it. Nothing is sold here.</p>
+    <div class="cols">
+      <div><h3>From real data</h3><p>Hill heights, tea and forest areas, roads, tracks, the stairs, the position of the buildings, and where the sun stands on 1 January.</p></div>
+      <div><h3>From looking at photos</h3><p>The deck, the steel and log walls, the old tree and the red shrubs. Inside, the blue and brass rolling machines. Their sizes are close, not measured.</p></div>
+      <div><h3>Imagined</h3><p>Each single bush, most trees, the tables, the mist, the wind, and what the people do. The people are ready-made 3D figures, not real visitors. In the history part, the hill only shows the idea. I found what the centre is made of and the big steps, but no day by day account. So the crane, the digger, the workers and the order of the days are imagined. I could not find out when tea was first planted on it. Inside the factory, the rooms, the order of the machines, the dryer, the sieves and the words on the panels are my own idea, based on other tea factories. The dishes of leaf are my own idea too. They show how each step looks, not the real size or amount. The music and every sound are made by code for this page. None of them were recorded at the garden.</p></div>
+    </div>
+    <div class="credit">
+      <p>Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+      <p>Land cover: contains modified Copernicus Sentinel data 2024-2026.</p>
+      <p>Roads, stairs and buildings: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, Microsoft and Google Open Buildings.</p>
+      <p>Building facts: <a href="https://www.archdaily.com/6062/boh-visitor-center-zlg-design">ArchDaily</a> and <a href="https://trendsideas.com/stories/out-on-a-limb">Trends</a>, Archnet, and two blogs that visited, Archi Choong (2010) and Awan Ombak (2006). Architect of the real centre: ZLG Design. Plants were modelled in Blender, and the page is drawn with three.js.</p>
+      <p>History: <a href="https://bohtea.com/about/our-history/">BOH</a>, <a href="https://www.thestar.com.my/business/business-news/2003/12/06/founder-russell-built-up-tea-business-from-scratch">The Star</a>, <a href="https://malaymail.com/news/life/2024/07/16/malaysias-first-highlands-tea-garden-and-largest-tea-producer-boh-turns-95/143869">Malay Mail</a>, <a href="https://thesun.my/style-life/lifestyle/in-honour-of-tristan-russell-NX1154708">The Sun</a>, <a href="https://www.worldteanews.com/origins/malaysian-tea-qa-boh-teas-ceo-caroline-russell">World Tea News</a>, <a href="https://www.historyofceylontea.com/ceylon-publications/ceylon-tea-articles/how-a-brit-who-spoke-bm-and-5-chinese-dialects-created-the-tea-brand.html">History of Ceylon Tea</a> and <a href="https://www.ritsumei.ac.jp/acd/re/k-rsc/hss/book/pdf/jinbunken91-06.pdf">Ritsumeikan University</a>. On when BOH took over Sungei Palas, its <a href="https://bohtea.com/?p=25659">garden page</a> says the 1950s, its history page puts it in the 1960s to 1970s, and Malay Mail says the 1960s.</p>
+      <p>Factory: <a href="https://bohtea.com/?p=25692">BOH on making tea</a>, <a href="https://bohtea.com/?p=26663">BOH on Sungei Palas</a>, <a href="https://trendsideas.com/stories/out-on-a-limb">Trends</a>, <a href="https://teaepicure.com/boh-tea-plantation-malaysia/">Tea Epicure</a>, and two visitors for the years, <a href="https://shahscorner.wordpress.com/2017/06/01/discovering-cameron-highlands-sungei-palas-boh-tea-plantation/">Shah’s Corner</a> and <a href="https://www.imemily.com/2019/07/boh-tea-plantation-cameron-highlands.html">Emily</a>. I looked at photos by Adam Jones, Z thomas, A.Savin and Dan arndt on <a href="https://commons.wikimedia.org/wiki/Category:BOH_Sungei_Palas_Tea_Plantation">Wikimedia Commons</a>. None of them are shown here. Picking: <a href="https://malaysiaandcambodia.blogspot.com/2011/04/102-sungei-palas-tea-plantation.html">a visitor’s notes on Sungei Palas</a> and <a href="https://mmadventure.com/explore/cameron-highlands/BOH-tea-plantation">MM Adventure</a>.</p>
+      <p>People and their recorded moves: Microsoft Rocketbox, © 2020 Microsoft, used under the MIT licence. <a href="licences.txt">Licence texts</a></p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
